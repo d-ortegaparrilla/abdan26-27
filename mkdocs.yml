@@ -117,7 +117,7 @@ nav:
     - Prácticas de Laboratorio:
       - "Práctica 3.1: Instalación de MySQL en EC2 con Terraform": "UT3/practicas/practica-1-mysql-ec2-terraform.md"
       - "Práctica 3.2: PostgreSQL 18 en EC2 con Docker y Docker Compose": "UT3/practicas/practica-2-postgresql-docker.md"
-      #- "Práctica 3.3: Instalación automática de MySQL y PostgreSQL con user_data": "UT3/practicas/practica-3-user-data-mysql-postgresql.md"
+      - "Práctica 3.3: Creación de una base de datos en Amazon RDS": "UT3/practicas/practica-3-rds-mysql.md"
 
 #   
 #   - "7. Replicación y Transferencia en S3": "UT1/07-replicacion-movimiento-datos.md"
