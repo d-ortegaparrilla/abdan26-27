@@ -1,0 +1,2981 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes del módulo de Administración de Bases de Datos y Almacenamiento en la Nube (ABDAN) - CE Recursos y Servicios en la Nube">
+      
+      
+        <meta name="author" content="David Ortega Parrilla">
+      
+      
+        <link rel="canonical" href="https://d-ortegaparrilla.github.io/abdan26-27/UT3/practicas/practica-3-rds-mysql.html">
+      
+      
+        <link rel="prev" href="practica-2-postgresql-docker.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Práctica 3.3: Creación de una base de datos en Amazon RDS - Administración de Bases de Datos y Almacenamiento en la Nube</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#practica-3-creacion-de-una-base-de-datos-en-una-instancia-amazon-rds" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Administración de Bases de Datos y Almacenamiento en la Nube" class="md-header__button md-logo" aria-label="Administración de Bases de Datos y Almacenamiento en la Nube" data-md-component="logo">
+      
+  <img src="../../favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Administración de Bases de Datos y Almacenamiento en la Nube
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Práctica 3.3: Creación de una base de datos en Amazon RDS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="red"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="red"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/d-ortegaparrilla/abdan26-27" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    d-ortegaparrilla/abdan26-27
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../planificacion.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Planificación del Módulo
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../UT1/01-introduccion.html" class="md-tabs__link">
+          
+  
+  
+  UT1. Almacenamiento de Objetos en la Nube (Amazon S3)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../UT2/01-introduccion.html" class="md-tabs__link">
+          
+  
+  
+  UT2. Servicios de almacenamiento en bloque y sistemas de ficheros en red
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../01-introduccion.html" class="md-tabs__link">
+          
+  
+  
+  UT3. Servicios administrados de bases de datos relacionales
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Administración de Bases de Datos y Almacenamiento en la Nube" class="md-nav__button md-logo" aria-label="Administración de Bases de Datos y Almacenamiento en la Nube" data-md-component="logo">
+      
+  <img src="../../favicon.png" alt="logo">
+
+    </a>
+    Administración de Bases de Datos y Almacenamiento en la Nube
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/d-ortegaparrilla/abdan26-27" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    d-ortegaparrilla/abdan26-27
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../planificacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificación del Módulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT1. Almacenamiento de Objetos en la Nube (Amazon S3)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT1. Almacenamiento de Objetos en la Nube (Amazon S3)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/01-introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción al Almacenamiento en la Nube
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/02-arquitectura-s3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Arquitectura y Componentes de Amazon S3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/03-clases-almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Clases de Almacenamiento y S3 Glacier
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/04-ciclo-de-vida-versionado.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Ciclo de Vida, Versionado e Inmutabilidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/05-seguridad-control-acceso.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Seguridad, Control de Acceso y Cifrado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/06-sitios-web-estaticos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Alojamiento de Sitios Web Estáticos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/07-interaccion-sdk.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Interacción con SDK de Python (Boto3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prácticas de Laboratorio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prácticas de Laboratorio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practicas/practica-1-operaciones-basicas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 1.1: Operaciones básicas con Amazon S3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practicas/practica-2-sitio-web-estatico.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 1.2: Alojamiento de un Sitio Web Estático en S3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practicas/practica-3-politicas-acceso-versionado.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 1.3: Políticas de Acceso, Versionado y Ciclo de Vida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practicas/practica-4-replicacion-multiregion-crr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 1.4: Replicación Multirregión en Amazon S3 (CRR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT1/practicas/practica-5-acceso-sdk-boto3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 1.5: Acceso programático a S3 con Python (Boto3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2. Servicios de almacenamiento en bloque y sistemas de ficheros en red
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT2. Servicios de almacenamiento en bloque y sistemas de ficheros en red
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/01-introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción a los Servicios de Almacenamiento en Bloque y Sistemas de Ficheros en Red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/02-ebs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Amazon EBS: Elastic Block Store
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/03-efs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Amazon EFS: Elastic File System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prácticas de Laboratorio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prácticas de Laboratorio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practicas/practica-1-ebs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 2.1: Creación y Gestión de Volúmenes EBS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practicas/practica-2-modificar-ebs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 2.2: Modificación de un Volumen EBS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practicas/practica-3-ebs-performance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 2.3: Amazon EBS. Benchmarking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practicas/practica-4-amazon-efs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 2.4: Amazon EFS. Creación de un Sistema de Ficheros NFS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practicas/practica-5-terraform-ebs-efs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 2.5: Despliegue de infraestructura de almacenamiento con Terraform (EBS + EFS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UT2/practicas/practica-6-aws-backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 2.6: Centralización de copias de seguridad con AWS Backup (EBS y EFS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT3. Servicios administrados de bases de datos relacionales
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT3. Servicios administrados de bases de datos relacionales
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción a las Bases de Datos Relacionales en la Nube
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prácticas de Laboratorio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prácticas de Laboratorio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="practica-1-mysql-ec2-terraform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 3.1: Instalación de MySQL en EC2 con Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="practica-2-postgresql-docker.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 3.2: PostgreSQL 18 en EC2 con Docker y Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 3.3: Creación de una base de datos en Amazon RDS
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="practica-3-rds-mysql.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 3.3: Creación de una base de datos en Amazon RDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-1-instancia-rds-de-acceso-publico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1: Instancia RDS de acceso público
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 1: Instancia RDS de acceso público">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-la-instancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de la instancia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conexion-ssl-desde-el-cliente-mysql-y-carga-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conexión SSL desde el cliente mysql y carga de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conexion-ssl-desde-dbeaver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conexión SSL desde DBeaver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instantaneas-manuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instantáneas manuales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instantáneas manuales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#desde-la-consola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desde la consola
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desde-la-aws-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desde la AWS CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entregables-de-la-parte-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entregables de la parte 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-2-instancia-rds-privada-accesible-desde-ec2-desplegada-con-terraform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 2: Instancia RDS privada accesible desde EC2, desplegada con Terraform
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 2: Instancia RDS privada accesible desde EC2, desplegada con Terraform">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-haria-la-consola-por-nosotros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué haría la consola por nosotros?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arquitectura_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-1-preparacion-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 1: Preparación del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-2-grupos-de-seguridad-ec2-rds-securitytf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 2: Grupos de seguridad EC2 ↔ RDS — security.tf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-3-variables-variablestf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 3: Variables — variables.tf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-4-base-de-datos-rds-rdstf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 4: Base de datos RDS — rds.tf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-5-instancia-ec2-cliente-computetf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 5: Instancia EC2 cliente — compute.tf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-6-despliegue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 6: Despliegue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-7-comprobacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 7: Comprobación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-8-carga-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 8: Carga de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entregables-de-la-parte-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entregables de la parte 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limpieza-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limpieza del laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-1-instancia-rds-de-acceso-publico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1: Instancia RDS de acceso público
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 1: Instancia RDS de acceso público">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-la-instancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de la instancia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conexion-ssl-desde-el-cliente-mysql-y-carga-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conexión SSL desde el cliente mysql y carga de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conexion-ssl-desde-dbeaver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conexión SSL desde DBeaver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instantaneas-manuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instantáneas manuales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instantáneas manuales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#desde-la-consola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desde la consola
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desde-la-aws-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desde la AWS CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entregables-de-la-parte-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entregables de la parte 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parte-2-instancia-rds-privada-accesible-desde-ec2-desplegada-con-terraform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 2: Instancia RDS privada accesible desde EC2, desplegada con Terraform
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 2: Instancia RDS privada accesible desde EC2, desplegada con Terraform">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-haria-la-consola-por-nosotros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué haría la consola por nosotros?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arquitectura_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-1-preparacion-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 1: Preparación del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-2-grupos-de-seguridad-ec2-rds-securitytf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 2: Grupos de seguridad EC2 ↔ RDS — security.tf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-3-variables-variablestf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 3: Variables — variables.tf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-4-base-de-datos-rds-rdstf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 4: Base de datos RDS — rds.tf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-5-instancia-ec2-cliente-computetf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 5: Instancia EC2 cliente — compute.tf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-6-despliegue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 6: Despliegue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-7-comprobacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 7: Comprobación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-8-carga-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 8: Carga de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entregables-de-la-parte-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entregables de la parte 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limpieza-del-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limpieza del laboratorio
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="practica-3-creacion-de-una-base-de-datos-en-una-instancia-amazon-rds">Práctica 3: Creación de una base de datos en una instancia Amazon RDS<a class="headerlink" href="#practica-3-creacion-de-una-base-de-datos-en-una-instancia-amazon-rds" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Módulo:</strong> Administración de Bases de Datos y Almacenamiento en la Nube (ABDAN)</li>
+<li><strong>Unidad de Trabajo:</strong> UT3. Servicios administrados de bases de datos relacionales</li>
+</ul>
+<hr />
+<h2 id="introduccion">Introducción<a class="headerlink" href="#introduccion" title="Permanent link">&para;</a></h2>
+<p>En las prácticas anteriores éramos nosotros quienes instalábamos y administrábamos el servidor de bases de datos dentro de una instancia EC2. En esta práctica daremos el salto a un servicio <strong>administrado</strong>: <strong>Amazon RDS</strong>. AWS se encarga de instalar el motor, aplicar parches, hacer copias de seguridad y mantener el servidor; nosotros solo elegimos la configuración y trabajamos con la base de datos.</p>
+<p>La práctica tiene dos partes:</p>
+<ol>
+<li><strong>Parte 1:</strong> Crearemos desde la consola una instancia RDS MySQL con <strong>acceso público</strong> y nos conectaremos desde el ordenador del aula, con el cliente <code>mysql</code> y con <strong>DBeaver</strong> mediante una conexión <strong>SSL</strong>. También haremos <strong>instantáneas</strong> manuales desde la consola y desde la AWS CLI. La infraestructura es deliberadamente sencilla (usamos la VPC por defecto) para centrarnos en los conceptos de RDS.</li>
+<li><strong>Parte 2:</strong> Desplegaremos con <strong>Terraform</strong> otra instancia RDS, esta vez <strong>sin acceso público</strong>, junto con la instancia EC2 desde la que nos conectaremos a ella.</li>
+</ol>
+<h3 id="objetivos">Objetivos<a class="headerlink" href="#objetivos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Crear una instancia <strong>Amazon RDS for MySQL</strong> desde la consola de AWS y conocer sus principales opciones de configuración.</li>
+<li>Conectarse a RDS mediante <strong>SSL/TLS</strong> verificando el certificado del servidor.</li>
+<li>Configurar las <strong>copias de seguridad automáticas</strong> y crear <strong>instantáneas manuales</strong> desde la consola y la AWS CLI.</li>
+<li>Conectar una instancia RDS privada con una instancia EC2 mediante <strong>grupos de seguridad</strong> que se referencian entre sí.</li>
+<li>Desplegar con <strong>Terraform</strong> una instancia RDS privada y la instancia EC2 que accede a ella.</li>
+</ul>
+<hr />
+<h2 id="parte-1-instancia-rds-de-acceso-publico">Parte 1: Instancia RDS de acceso público<a class="headerlink" href="#parte-1-instancia-rds-de-acceso-publico" title="Permanent link">&para;</a></h2>
+<h3 id="arquitectura">Arquitectura<a class="headerlink" href="#arquitectura" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart LR
+    PC["Ordenador del aula\n(cliente mysql · DBeaver)"]
+
+    subgraph VPC["VPC por defecto"]
+        subgraph AZ["Zona de disponibilidad"]
+            RDS[("database-1\nRDS MySQL · db.t4g.micro\nAcceso público")]
+        end
+    end
+
+    PC -- "MySQL + SSL (3306)\nSecurity Group mysql" --&gt; RDS</code></pre>
+<h3 id="creacion-de-la-instancia">Creación de la instancia<a class="headerlink" href="#creacion-de-la-instancia" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Desde la consola de AWS, abre el servicio <strong>RDS</strong> y haz clic en <strong>Databases</strong> en el panel de la izquierda.</p>
+</li>
+<li>
+<p>Comprueba que no hay ninguna base de datos creada y pulsa el botón naranja <strong>Create database</strong>.</p>
+</li>
+<li>
+<p>Elige el método <strong>Full configuration</strong> (creación estándar) y configura las siguientes opciones:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sección</th>
+<th style="text-align: left;">Opción</th>
+<th style="text-align: left;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Engine options</strong></td>
+<td style="text-align: left;">Engine type</td>
+<td style="text-align: left;"><strong>MySQL</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Engine version</td>
+<td style="text-align: left;">La que se ofrece por defecto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Templates</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>Free tier</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Availability and durability</strong></td>
+<td style="text-align: left;">Deployment options</td>
+<td style="text-align: left;"><strong>Single DB instance</strong> (sin instancias en espera)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Settings</strong></td>
+<td style="text-align: left;">DB instance identifier</td>
+<td style="text-align: left;"><code>database-1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Master username</td>
+<td style="text-align: left;"><code>admin</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Credentials management</td>
+<td style="text-align: left;"><strong>Self managed</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Master password</td>
+<td style="text-align: left;">Una contraseña robusta elegida por ti</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Instance configuration</strong></td>
+<td style="text-align: left;">DB instance class</td>
+<td style="text-align: left;"><strong>Burstable classes</strong> → <code>db.t4g.micro</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Storage</strong></td>
+<td style="text-align: left;">Storage type / Allocated storage</td>
+<td style="text-align: left;"><code>gp3</code> / <code>20 GiB</code> (valores por defecto)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Storage autoscaling</td>
+<td style="text-align: left;"><strong>Habilitado</strong>, umbral máximo <code>1000 GiB</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Una sola instancia</p>
+<p>Una instancia única, sin réplica en espera (<em>standby</em>) en otra zona de disponibilidad, <strong>no ofrece alta disponibilidad</strong>: si la zona falla, la base de datos deja de estar disponible. Para un laboratorio es suficiente; en producción usaríamos un despliegue <strong>Multi-AZ</strong>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Contraseña gestionada por nosotros</p>
+<p>En esta práctica escribimos la contraseña del usuario <code>admin</code> a mano. Más adelante la gestionaremos de forma más segura con <strong>AWS Secrets Manager</strong>, que genera la contraseña, la almacena cifrada y la rota automáticamente. Ten en cuenta que la contraseña no puede contener los caracteres <code>/</code>, <code>'</code>, <code>"</code> ni <code>@</code>.</p>
+</div>
+</li>
+<li>
+<p>En la sección <strong>Connectivity</strong>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Opción</th>
+<th style="text-align: left;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Compute resource</td>
+<td style="text-align: left;"><strong>Don't connect to an EC2 compute resource</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Network type</td>
+<td style="text-align: left;"><strong>IPv4</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Virtual private cloud (VPC)</td>
+<td style="text-align: left;"><strong>Default VPC</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">DB subnet group</td>
+<td style="text-align: left;"><code>default</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Public access</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">VPC security group</td>
+<td style="text-align: left;"><strong>Choose existing</strong> → <code>mysql</code> (elimina el grupo <code>default</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">Grupo de seguridad <code>mysql</code></p>
+<p>Necesitas un grupo de seguridad que permita el tráfico entrante al puerto <strong>3306</strong>. Si no lo tienes de prácticas anteriores, créalo en <strong>EC2 → Security Groups</strong> dentro de la VPC por defecto, con el nombre <code>mysql</code> y una regla de entrada <strong>MYSQL/Aurora (TCP 3306)</strong> con origen <strong>Anywhere-IPv4</strong> (<code>0.0.0.0/0</code>).</p>
+<p>Ya sabemos que abrir la base de datos a todo Internet no es una buena práctica. Lo correcto sería limitar el origen a la IP pública del aula (<code>X.X.X.X/32</code>) o a una subred concreta.</p>
+</div>
+</li>
+<li>
+<p>En <strong>Database authentication</strong> elige <strong>Password authentication</strong>. Probaremos otros métodos (autenticación IAM) más adelante.</p>
+</li>
+<li>
+<p>Despliega <strong>Additional configuration</strong> y, en <strong>Initial database name</strong>, escribe <code>practica3</code>. Así RDS creará una base de datos vacía con ese nombre al crear la instancia.</p>
+</li>
+<li>
+<p>Revisa la sección <strong>Backup</strong>. Por defecto, RDS realiza <strong>copias de seguridad automáticas diarias</strong> que se conservan durante <strong>7 días</strong>. Desde aquí (o editando la instancia más adelante con <strong>Modify</strong>) puedes cambiar:</p>
+<ul>
+<li><strong>Backup retention period:</strong> número de días (1–35) que se conservan las copias automáticas.</li>
+<li><strong>Backup window:</strong> franja horaria (en UTC) en la que se hace la copia diaria. Elige, por ejemplo, <strong>Choose a window</strong> con inicio a las <code>02:00</code> y duración <code>0.5</code> horas.</li>
+<li><strong>Backup replication:</strong> permite replicar las copias en <strong>otra región</strong> de AWS para aumentar la tolerancia a fallos ante un desastre regional.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">¿Por qué de madrugada?</p>
+<p>Para crear una instantánea, RDS tiene que congelar brevemente la actividad de E/S del disco (en instancias Single-AZ), lo que puede hacer que algunas peticiones se retrasen o incluso fallen. Por eso conviene programar las copias en las horas de menor uso de la aplicación, normalmente por la noche.</p>
+</div>
+</li>
+<li>
+<p>Deja el resto de opciones (cifrado, monitorización, mantenimiento...) con sus valores por defecto, no actives ninguna opción adicional (ElastiCache, RDS Proxy) y pulsa <strong>Create database</strong>.</p>
+<p>La creación tarda varios minutos. Espera a que el estado de la instancia pase a <strong>Available</strong>.</p>
+</li>
+<li>
+<p>Haz clic en la instancia <code>database-1</code> y, en la pestaña <strong>Connectivity &amp; security</strong>, anota:</p>
+<ul>
+<li><strong>Endpoint</strong> (punto de acceso), con el formato <code>database-1.xxxxxxxxxxxx.us-east-1.rds.amazonaws.com</code>.</li>
+<li><strong>Port</strong> (<code>3306</code>).</li>
+<li><strong>Availability Zone</strong>.</li>
+<li><strong>VPC</strong>.</li>
+</ul>
+</li>
+</ol>
+<h3 id="conexion-ssl-desde-el-cliente-mysql-y-carga-de-datos">Conexión SSL desde el cliente <code>mysql</code> y carga de datos<a class="headerlink" href="#conexion-ssl-desde-el-cliente-mysql-y-carga-de-datos" title="Permanent link">&para;</a></h3>
+<p>Las conexiones a RDS se pueden cifrar con SSL/TLS. Para que el cliente pueda <strong>verificar</strong> que realmente se conecta al servidor de RDS (y no a un impostor), necesita el <strong>certificado raíz</strong> de la autoridad de certificación de RDS para la región.</p>
+<ol>
+<li>
+<p>En el ordenador del aula, descarga el paquete de certificados de la región <code>us-east-1</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>wget<span class="w"> </span>https://truststore.pki.rds.amazonaws.com/us-east-1/us-east-1-bundle.pem
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Otras regiones</p>
+<p>Si tu instancia está en otra región, sustituye <code>us-east-1</code> en la URL. También existe un paquete global válido para todas las regiones: <code>https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem</code>.</p>
+</div>
+</li>
+<li>
+<p>Descarga y descomprime la base de datos de ejemplo <strong>world</strong>, que contiene países, ciudades e idiomas:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>wget<span class="w"> </span>https://downloads.mysql.com/docs/world-db.tar.gz
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>world-db.tar.gz
+</span></code></pre></div>
+</li>
+<li>
+<p>Guarda el endpoint en una variable para no tener que escribirlo cada vez:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">RDS1</span><span class="o">=</span>database-1.xxxxxxxxxxxx.us-east-1.rds.amazonaws.com
+</span></code></pre></div>
+</li>
+<li>
+<p>Ejecuta el script <code>world.sql</code> contra la instancia RDS mediante una conexión SSL con verificación del certificado y del nombre del servidor:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mysql<span class="w"> </span>-h<span class="w"> </span><span class="nv">$RDS1</span><span class="w"> </span>-u<span class="w"> </span>admin<span class="w"> </span>-p<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">      </span>--ssl-mode<span class="o">=</span>VERIFY_IDENTITY<span class="w"> </span>--ssl-ca<span class="o">=</span>us-east-1-bundle.pem<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">      </span>&lt;<span class="w"> </span>world-db/world.sql
+</span></code></pre></div>
+</li>
+<li>
+<p>Conéctate de forma interactiva y comprueba el resultado:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mysql<span class="w"> </span>-h<span class="w"> </span><span class="nv">$RDS1</span><span class="w"> </span>-u<span class="w"> </span>admin<span class="w"> </span>-p<span class="w"> </span>--ssl-mode<span class="o">=</span>VERIFY_IDENTITY<span class="w"> </span>--ssl-ca<span class="o">=</span>us-east-1-bundle.pem<span class="w"> </span>world
+</span></code></pre></div>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">DATABASES</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">TABLES</span><span class="p">;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">country</span><span class="p">;</span><span class="w">          </span><span class="c1">-- 239</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">city</span><span class="p">;</span><span class="w">             </span><span class="c1">-- 4079</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">countrylanguage</span><span class="p">;</span><span class="w">  </span><span class="c1">-- 984</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1">-- Comprobamos que la conexión está cifrada</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">SHOW</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">STATUS</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'Ssl_cipher'</span><span class="p">;</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Escribe y ejecuta <strong>una consulta SQL inventada por ti</strong> sobre el esquema <code>world</code> (por ejemplo, las ciudades más pobladas de un país, o los países en los que se habla un idioma).</p>
+<div class="admonition note">
+<p class="admonition-title">Los modos SSL del cliente <code>mysql</code></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><code>--ssl-mode</code></th>
+<th style="text-align: center;">Cifra</th>
+<th style="text-align: center;">Verifica la CA</th>
+<th style="text-align: center;">Verifica el nombre del servidor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>PREFERRED</code> (por defecto)</td>
+<td style="text-align: center;">Si el servidor lo admite</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REQUIRED</code></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>VERIFY_CA</code></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>VERIFY_IDENTITY</code></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<p>Solo los dos últimos modos nos protegen frente a un ataque de intermediario (<em>man-in-the-middle</em>).</p>
+</div>
+</li>
+</ol>
+<h3 id="conexion-ssl-desde-dbeaver">Conexión SSL desde DBeaver<a class="headerlink" href="#conexion-ssl-desde-dbeaver" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Abre <strong>DBeaver</strong> y crea una nueva conexión: <strong>Database → New Database Connection → MySQL</strong>.</p>
+</li>
+<li>
+<p>En la pestaña <strong>Main</strong> indica:</p>
+<ul>
+<li><strong>Server Host:</strong> el endpoint de <code>database-1</code>.</li>
+<li><strong>Port:</strong> <code>3306</code>.</li>
+<li><strong>Database:</strong> <code>world</code>.</li>
+<li><strong>Username / Password:</strong> <code>admin</code> y su contraseña.</li>
+</ul>
+</li>
+<li>
+<p>En la pestaña <strong>SSL</strong>:</p>
+<ul>
+<li>Marca <strong>Use SSL</strong>.</li>
+<li><strong>CA Certificate:</strong> selecciona el fichero <code>us-east-1-bundle.pem</code> que descargaste.</li>
+<li>Deja vacíos <strong>Client Certificate</strong> y <strong>Client Private Key</strong> (RDS no usa certificados de cliente).</li>
+<li>En <strong>Advanced</strong>, marca <strong>Require SSL</strong> (fuerza la conexión SSL) y <strong>Verify server certificate</strong>.</li>
+</ul>
+</li>
+<li>
+<p>Pulsa <strong>Test Connection...</strong> (DBeaver descargará el driver de MySQL si es la primera vez) y, si todo es correcto, <strong>Finish</strong>.</p>
+</li>
+<li>
+<p>Abre un editor SQL sobre la conexión y ejecuta <strong>otra consulta SQL distinta</strong> sobre el esquema <code>world</code>.</p>
+</li>
+</ol>
+<h3 id="instantaneas-manuales">Instantáneas manuales<a class="headerlink" href="#instantaneas-manuales" title="Permanent link">&para;</a></h3>
+<p>Además de las copias automáticas, podemos crear <strong>instantáneas manuales</strong> (<em>snapshots</em>). Es recomendable hacer una siempre antes de un cambio estructural en la base de datos. A diferencia de las automáticas, las instantáneas manuales <strong>no caducan</strong>: se conservan hasta que las borramos (y mientras tanto, se paga su almacenamiento).</p>
+<h4 id="desde-la-consola">Desde la consola<a class="headerlink" href="#desde-la-consola" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Selecciona la instancia <code>database-1</code>, pulsa <strong>Actions → Take snapshot</strong>.</li>
+<li>Deja el tipo <strong>DB instance</strong>, escribe el nombre <code>snapshot-manual</code> y pulsa <strong>Take snapshot</strong>.</li>
+<li>Comprueba en <strong>Snapshots → Manual</strong> que la instantánea pasa a estado <strong>Available</strong>.</li>
+</ol>
+<h4 id="desde-la-aws-cli">Desde la AWS CLI<a class="headerlink" href="#desde-la-aws-cli" title="Permanent link">&para;</a></h4>
+<ol>
+<li>
+<p>En la página del Learner Lab, pulsa <strong>AWS Details</strong> y, junto a <strong>AWS CLI</strong>, pulsa <strong>Show</strong>. Copia el contenido que aparece en el fichero <code>~/.aws/credentials</code> del ordenador del aula:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">[default]</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="na">aws_access_key_id</span><span class="o">=</span><span class="s">...</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="na">aws_secret_access_key</span><span class="o">=</span><span class="s">...</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="na">aws_session_token</span><span class="o">=</span><span class="s">...</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Credenciales temporales</p>
+<p>Las credenciales del Learner Lab cambian <strong>cada vez que se inicia el laboratorio</strong>. Si la CLI devuelve un error de credenciales caducadas, vuelve a copiarlas. Nunca las compartas ni las subas a un repositorio.</p>
+</div>
+</li>
+<li>
+<p>Comprueba que la CLI funciona y crea la instantánea:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>aws<span class="w"> </span>rds<span class="w"> </span>describe-db-instances<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>--query<span class="w"> </span><span class="s2">"DBInstances[].[DBInstanceIdentifier,DBInstanceStatus,Endpoint.Address]"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span>--output<span class="w"> </span>table<span class="w"> </span>--region<span class="w"> </span>us-east-1
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>aws<span class="w"> </span>rds<span class="w"> </span>create-db-snapshot<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span>--db-snapshot-identifier<span class="w"> </span>snapshot-manual-cli<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span>--db-instance-identifier<span class="w"> </span>database-1<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span>--region<span class="w"> </span>us-east-1
+</span></code></pre></div>
+</li>
+<li>
+<p>Lista las instantáneas manuales de la instancia:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>aws<span class="w"> </span>rds<span class="w"> </span>describe-db-snapshots<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span>--db-instance-identifier<span class="w"> </span>database-1<span class="w"> </span>--snapshot-type<span class="w"> </span>manual<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span>--query<span class="w"> </span><span class="s2">"DBSnapshots[].[DBSnapshotIdentifier,Status,SnapshotCreateTime]"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span>--output<span class="w"> </span>table<span class="w"> </span>--region<span class="w"> </span>us-east-1
+</span></code></pre></div>
+</li>
+</ol>
+<h3 id="entregables-de-la-parte-1">Entregables de la parte 1<a class="headerlink" href="#entregables-de-la-parte-1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Elemento</th>
+<th style="text-align: left;">Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Punto de acceso</strong></td>
+<td style="text-align: left;">Endpoint de <code>database-1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Zona de disponibilidad</strong></td>
+<td style="text-align: left;">AZ de la instancia</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VPC</strong></td>
+<td style="text-align: left;">Identificador de la VPC</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 1</strong></td>
+<td style="text-align: left;">Regla de entrada del grupo de seguridad <code>mysql</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 2</strong></td>
+<td style="text-align: left;">Resultado de la ejecución del script <code>world.sql</code> y de los <code>SELECT COUNT(*)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 3</strong></td>
+<td style="text-align: left;">Ejecución de una consulta SQL inventada por ti sobre <code>world</code>, desde el cliente <code>mysql</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 4</strong></td>
+<td style="text-align: left;">Configuración SSL de la conexión en DBeaver y ejecución de otra consulta SQL sobre <code>world</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 5</strong></td>
+<td style="text-align: left;">Instantáneas <code>snapshot-manual</code> y <code>snapshot-manual-cli</code> en estado <strong>Available</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="parte-2-instancia-rds-privada-accesible-desde-ec2-desplegada-con-terraform">Parte 2: Instancia RDS privada accesible desde EC2, desplegada con Terraform<a class="headerlink" href="#parte-2-instancia-rds-privada-accesible-desde-ec2-desplegada-con-terraform" title="Permanent link">&para;</a></h2>
+<p>En esta segunda parte la base de datos <strong>no será accesible desde Internet</strong>. Solo podrá conectarse a ella una instancia EC2 situada en la misma VPC: nosotros entraremos por SSH a la instancia EC2 y, desde ella, nos conectaremos a la base de datos.</p>
+<p>Esta vez no usaremos la consola: desplegaremos <strong>toda la infraestructura con Terraform</strong>, en nuestra propia VPC, con la instancia EC2 en una subred <strong>pública</strong> y la instancia RDS en subredes <strong>privadas</strong>.</p>
+<h3 id="que-haria-la-consola-por-nosotros">¿Qué haría la consola por nosotros?<a class="headerlink" href="#que-haria-la-consola-por-nosotros" title="Permanent link">&para;</a></h3>
+<p>Al crear una base de datos en la consola de RDS, en el apartado <strong>Connectivity</strong> podemos elegir <strong>Connect to an EC2 compute resource</strong> y seleccionar una instancia EC2. En ese caso, la consola desactiva el acceso público y crea automáticamente dos grupos de seguridad:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Grupo de seguridad</th>
+<th style="text-align: left;">Asociado a</th>
+<th style="text-align: left;">Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ec2-rds-x</code></td>
+<td style="text-align: left;">Instancia EC2</td>
+<td style="text-align: left;"><strong>Salida</strong> al puerto 3306 con destino el grupo <code>rds-ec2-x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rds-ec2-x</code></td>
+<td style="text-align: left;">Instancia RDS</td>
+<td style="text-align: left;"><strong>Entrada</strong> al puerto 3306 con origen el grupo <code>ec2-rds-x</code></td>
+</tr>
+</tbody>
+</table>
+<p>En lugar de usar direcciones IP, las reglas indican <strong>otro grupo de seguridad</strong> como origen o destino. Así, cualquier instancia que pertenezca a <code>ec2-rds-x</code> podrá acceder a la base de datos, aunque cambie su IP, y ninguna otra podrá hacerlo.</p>
+<p>En Terraform no hay ninguna opción que haga esto por nosotros: tendremos que definir esos dos grupos de seguridad y sus reglas explícitamente.</p>
+<h3 id="arquitectura_1">Arquitectura<a class="headerlink" href="#arquitectura_1" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart LR
+    PC["Ordenador del aula"]
+
+    subgraph VPC["TerraformVPC (10.0.0.0/16)"]
+        IGW["Internet Gateway\nTerraformIGW"]
+        subgraph AZ1["us-east-1a"]
+            subgraph PubSub1["Public-Subnet1\n10.0.1.0/24"]
+                EC2["ClienteRDS\nUbuntu 24.04 · t3.micro\nSG: ec2-rds-terraform"]
+            end
+            subgraph PrivSub1["Private-Subnet1\n10.0.3.0/24"]
+                RDS[("database-2\nRDS MySQL · db.t4g.micro\nSG: rds-ec2-terraform")]
+            end
+        end
+        subgraph AZ2["us-east-1b"]
+            PubSub2["Public-Subnet2\n10.0.2.0/24"]
+            PrivSub2["Private-Subnet2\n10.0.4.0/24"]
+        end
+    end
+
+    PC -- "SSH (22)" --&gt; IGW --&gt; EC2
+    EC2 -- "MySQL (3306)" --&gt; RDS</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Recurso</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Red</strong></td>
+<td style="text-align: left;">La misma VPC, subredes, Internet Gateway y tabla de rutas de la Práctica 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Grupos de seguridad</strong></td>
+<td style="text-align: left;"><code>SSH_Terraform</code> (22) y <code>Outbound_Terraform</code> (salida), ya existentes, y los nuevos <code>ec2-rds-terraform</code> y <code>rds-ec2-terraform</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Grupo de subredes de BD</strong></td>
+<td style="text-align: left;"><code>rds-subnets-terraform</code>, formado por <code>Private-Subnet1</code> y <code>Private-Subnet2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>database-2</strong></td>
+<td style="text-align: left;">Instancia RDS MySQL <code>db.t4g.micro</code> en <code>us-east-1a</code>, sin acceso público, con la misma configuración de almacenamiento y copias de seguridad que <code>database-1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ClienteRDS</strong></td>
+<td style="text-align: left;">Instancia <code>t3.micro</code> con Ubuntu 24.04 en <code>Public-Subnet1</code>. Su <code>user_data</code> instala el cliente de MySQL y <code>git</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Salidas</strong></td>
+<td style="text-align: left;">IP pública de <code>ClienteRDS</code> y endpoint de <code>database-2</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">Trabaja con la documentación oficial</p>
+<p>Igual que en la <a href="../../UT2/practicas/practica-5-terraform-ebs-efs.html">Práctica 2.5</a>, los bloques de recursos se proporcionan <strong>vacíos</strong>, con los requisitos en comentarios. Escribe los argumentos consultando la <a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs">documentación del proveedor AWS de Terraform</a> y comprueba tu código con <code>terraform validate</code> y <code>terraform plan</code> antes de aplicarlo.</p>
+</div>
+<h3 id="fase-1-preparacion-del-proyecto">Fase 1: Preparación del proyecto<a class="headerlink" href="#fase-1-preparacion-del-proyecto" title="Permanent link">&para;</a></h3>
+<p>Partiremos del proyecto de la <a href="practica-1-mysql-ec2-terraform.html">Práctica 3.1</a>, que ya contiene la red completa (incluidas las dos subredes privadas) y una instancia Ubuntu.</p>
+<ol>
+<li>
+<p>Copia el directorio del proyecto con un nuevo nombre y elimina el estado:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>cp<span class="w"> </span>-r<span class="w"> </span>terraform-mysql<span class="w"> </span>terraform-rds
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nb">cd</span><span class="w"> </span>terraform-rds
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>rm<span class="w"> </span>-rf<span class="w"> </span>.terraform<span class="w"> </span>terraform.tfstate<span class="w"> </span>terraform.tfstate.backup<span class="w"> </span>.terraform.lock.hcl
+</span></code></pre></div>
+</li>
+<li>
+<p>En <code>security.tf</code>, <strong>elimina</strong> el grupo de seguridad <code>allow_mysql</code> y su regla: la base de datos ya no estará expuesta a Internet. Deja <code>allow_ssh</code> y <code>allow_outbound</code>.</p>
+</li>
+<li>
+<p><code>terraform.tf</code> y <code>networking.tf</code> se quedan como están.</p>
+</li>
+</ol>
+<h3 id="fase-2-grupos-de-seguridad-ec2-rds-securitytf">Fase 2: Grupos de seguridad EC2 ↔ RDS — <code>security.tf</code><a class="headerlink" href="#fase-2-grupos-de-seguridad-ec2-rds-securitytf" title="Permanent link">&para;</a></h3>
+<p>Añade al final de <code>security.tf</code> los grupos de seguridad que en la consola se crearían automáticamente:</p>
+<ul>
+<li><a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group"><code>aws_security_group</code></a></li>
+<li><a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_security_group_ingress_rule"><code>aws_vpc_security_group_ingress_rule</code></a></li>
+<li><a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_security_group_egress_rule"><code>aws_vpc_security_group_egress_rule</code></a></li>
+</ul>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_security_group"</span><span class="w"> </span><span class="nv">"ec2_rds"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="c1">  # Nombre: "ec2-rds-terraform"</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1">  # VPC: vpc_terraform</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">}</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_security_group"</span><span class="w"> </span><span class="nv">"rds_ec2"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1">  # Nombre: "rds-ec2-terraform"</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="c1">  # VPC: vpc_terraform</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="p">}</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_vpc_security_group_egress_rule"</span><span class="w"> </span><span class="nv">"ec2_to_rds"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="c1">  # Grupo de seguridad: ec2_rds</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="c1">  # Salida TCP al puerto 3306</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="c1">  # Destino: el grupo de seguridad rds_ec2 (no un rango de IP)</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="p">}</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_vpc_security_group_ingress_rule"</span><span class="w"> </span><span class="nv">"rds_from_ec2"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="c1">  # Grupo de seguridad: rds_ec2</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="c1">  # Entrada TCP al puerto 3306</span>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="c1">  # Origen: el grupo de seguridad ec2_rds (no un rango de IP)</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Origen y destino que no son direcciones IP</p>
+<p>Hasta ahora las reglas usaban <code>cidr_ipv4</code> para indicar un rango de direcciones. Busca en la documentación de las reglas qué argumento permite indicar <strong>otro grupo de seguridad</strong> en su lugar.</p>
+</div>
+<h3 id="fase-3-variables-variablestf">Fase 3: Variables — <code>variables.tf</code><a class="headerlink" href="#fase-3-variables-variablestf" title="Permanent link">&para;</a></h3>
+<p>La contraseña del usuario maestro <strong>no debe escribirse en el código</strong>, porque acabaría en el repositorio. Crea el fichero <code>variables.tf</code> con dos variables:</p>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"db_username"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1">  # Tipo: string</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1">  # Valor por defecto: "admin"</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">}</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="kr">variable</span><span class="w"> </span><span class="nv">"db_password"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="c1">  # Tipo: string</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="c1">  # Sin valor por defecto</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="c1">  # Marcada como sensible, para que Terraform no muestre su valor en la salida</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Las variables sensibles no están cifradas en el estado</p>
+<p>Una variable sensible no aparece en la salida de <code>plan</code> ni de <code>apply</code>, pero <strong>sí se guarda en texto plano en <code>terraform.tfstate</code></strong>. Por eso el fichero de estado nunca debe compartirse. En producción se delegaría la contraseña en <strong>AWS Secrets Manager</strong>; investiga qué argumento de <code>aws_db_instance</code> lo permite.</p>
+</div>
+<h3 id="fase-4-base-de-datos-rds-rdstf">Fase 4: Base de datos RDS — <code>rds.tf</code><a class="headerlink" href="#fase-4-base-de-datos-rds-rdstf" title="Permanent link">&para;</a></h3>
+<p>Una instancia RDS se despliega dentro de un <strong>grupo de subredes de base de datos</strong> (<em>DB subnet group</em>). Crea el fichero <code>rds.tf</code>:</p>
+<ul>
+<li><a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_subnet_group"><code>aws_db_subnet_group</code></a></li>
+<li><a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance"><code>aws_db_instance</code></a></li>
+</ul>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_db_subnet_group"</span><span class="w"> </span><span class="nv">"rds_subnets"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c1">  # Nombre: "rds-subnets-terraform"</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1">  # Subredes: private_subnet1 y private_subnet2</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="p">}</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_db_instance"</span><span class="w"> </span><span class="nv">"mysql"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="c1">  # Identificador: "database-2"</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="c1">  # Motor: MySQL, versión por defecto</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="c1">  # Clase de instancia: db.t4g.micro</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="c1">  # Almacenamiento: 20 GiB gp3, cifrado, con autoescalado hasta 1000 GiB</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="c1">  # Usuario y contraseña maestros: las variables db_username y db_password</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="c1">  # Grupo de subredes: rds_subnets</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="c1">  # Grupo de seguridad: rds_ec2</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="c1">  # Zona de disponibilidad: us-east-1a, sin Multi-AZ</span>
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="c1">  # Sin acceso público</span>
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="c1">  # Copias automáticas: 7 días, ventana de 02:00 a 02:30 UTC</span>
+</span><span id="__span-12-17"><a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="c1">  # Que terraform destroy pueda borrar la instancia sin crear una instantánea final</span>
+</span><span id="__span-12-18"><a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Pistas</p>
+<ul>
+<li>El grupo de subredes de una base de datos debe contener subredes de <strong>al menos dos zonas de disponibilidad</strong>, aunque la instancia sea Single-AZ. Por eso incluimos las dos subredes privadas.</li>
+<li>Cada opción que configuraste en la consola en la parte 1 tiene su argumento equivalente en <code>aws_db_instance</code>. Ten la parte 1 delante mientras consultas la documentación.</li>
+<li>Si no indicas cómo tratar la <strong>instantánea final</strong>, <code>terraform destroy</code> fallará al intentar borrar la instancia.</li>
+</ul>
+</div>
+<h3 id="fase-5-instancia-ec2-cliente-computetf">Fase 5: Instancia EC2 cliente — <code>compute.tf</code><a class="headerlink" href="#fase-5-instancia-ec2-cliente-computetf" title="Permanent link">&para;</a></h3>
+<p>Modifica la instancia y la salida de <code>compute.tf</code> (el bloque <code>data "aws_ami"</code> y el par de claves se quedan como en la Práctica 3.1):</p>
+<div class="language-hcl highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kr">resource</span><span class="w"> </span><span class="nc">"aws_instance"</span><span class="w"> </span><span class="nv">"cliente_rds"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="c1">  # AMI: ubuntu_2404</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1">  # Tipo: t3.micro</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="c1">  # Subred: public_subnet1</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1">  # Par de claves: my_key_pair</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="c1">  # Grupos de seguridad: allow_ssh, allow_outbound y ec2_rds</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c1">  # user_data: script que instale los paquetes mysql-client y git</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="c1">  #            (sin ninguna pregunta interactiva)</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="c1">  # Tag Name: "ClienteRDS"</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="p">}</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="kr">output</span><span class="w"> </span><span class="nv">"ec2_public_ip"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="c1">  # IP pública de la instancia cliente_rds</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="p">}</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="kr">output</span><span class="w"> </span><span class="nv">"rds_endpoint"</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="c1">  # Endpoint de la instancia RDS, sin el puerto</span>
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">El endpoint sin el puerto</p>
+<p><code>aws_db_instance</code> exporta varios atributos relacionados con la dirección de la instancia. Revisa la sección <strong>Attribute Reference</strong> de la documentación para elegir el que devuelve solo el nombre DNS, que es lo que espera el parámetro <code>-h</code> del cliente <code>mysql</code>.</p>
+</div>
+<h3 id="fase-6-despliegue">Fase 6: Despliegue<a class="headerlink" href="#fase-6-despliegue" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Define la contraseña de la base de datos en una <strong>variable de entorno</strong>. Terraform asigna automáticamente a la variable <code>db_password</code> el valor de <code>TF_VAR_db_password</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">TF_VAR_db_password</span><span class="o">=</span><span class="s1">'Contraseña_Robusta_123'</span>
+</span></code></pre></div>
+<p>Si no la defines, como la variable no tiene valor por defecto, Terraform te la pedirá de forma interactiva.</p>
+</li>
+<li>
+<p>Inicializa, valida y revisa el plan:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>terraform<span class="w"> </span>init
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>terraform<span class="w"> </span>validate
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>terraform<span class="w"> </span>plan
+</span></code></pre></div>
+</li>
+<li>
+<p>Aplica la configuración:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>terraform<span class="w"> </span>apply
+</span></code></pre></div>
+<p>La creación de la instancia RDS tarda entre 5 y 10 minutos; Terraform espera a que esté disponible antes de mostrar las salidas.</p>
+</li>
+</ol>
+<h3 id="fase-7-comprobacion">Fase 7: Comprobación<a class="headerlink" href="#fase-7-comprobacion" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Comprueba en la consola de RDS que <code>database-2</code> tiene <strong>Publicly accessible: No</strong>, está en la VPC <code>TerraformVPC</code> y tiene asociado el grupo de seguridad <code>rds-ec2-terraform</code>. Anota su <strong>endpoint</strong>, su <strong>zona de disponibilidad</strong> y su <strong>VPC</strong>.</p>
+</li>
+<li>
+<p>Desde el ordenador del aula, comprueba que el endpoint se resuelve a una IP <strong>privada</strong> de <code>Private-Subnet1</code> (<code>10.0.3.x</code>), inalcanzable desde fuera de la VPC:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>nslookup<span class="w"> </span><span class="k">$(</span>terraform<span class="w"> </span>output<span class="w"> </span>-raw<span class="w"> </span>rds_endpoint<span class="k">)</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Conéctate por SSH a la instancia <code>ClienteRDS</code>. En las AMI de Ubuntu el usuario es <strong><code>ubuntu</code></strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>ssh<span class="w"> </span>-i<span class="w"> </span>clave<span class="w"> </span>ubuntu@<span class="k">$(</span>terraform<span class="w"> </span>output<span class="w"> </span>-raw<span class="w"> </span>ec2_public_ip<span class="k">)</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>En la instancia, espera a que termine el <code>user_data</code> y comprueba que el cliente de MySQL está instalado. Si algo ha fallado, revisa <code>/var/log/cloud-init-output.log</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>cloud-init<span class="w"> </span>status<span class="w"> </span>--wait
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>mysql<span class="w"> </span>--version
+</span></code></pre></div>
+</li>
+<li>
+<p>Guarda el endpoint de la base de datos (cópialo de la salida de Terraform) y comprueba el acceso:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nv">RDS2</span><span class="o">=</span>database-2.xxxxxxxxxxxx.us-east-1.rds.amazonaws.com
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>mysql<span class="w"> </span>-h<span class="w"> </span><span class="nv">$RDS2</span><span class="w"> </span>-u<span class="w"> </span>admin<span class="w"> </span>-p<span class="w"> </span>-e<span class="w"> </span><span class="s2">"SELECT VERSION(), @@hostname;"</span>
+</span></code></pre></div>
+</li>
+</ol>
+<h3 id="fase-8-carga-de-datos">Fase 8: Carga de datos<a class="headerlink" href="#fase-8-carga-de-datos" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Esta vez cargaremos la base de datos de ejemplo <strong>employees</strong>, con unos 300 000 empleados y casi 3 millones de registros de salarios. Descárgala y ejecuta su script desde el directorio del repositorio (el script carga otros ficheros con rutas relativas):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/datacharmer/test_db.git
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nb">cd</span><span class="w"> </span>test_db
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>mysql<span class="w"> </span>-h<span class="w"> </span><span class="nv">$RDS2</span><span class="w"> </span>-u<span class="w"> </span>admin<span class="w"> </span>-p<span class="w"> </span>&lt;<span class="w"> </span>employees.sql
+</span></code></pre></div>
+<p>La carga tarda uno o dos minutos.</p>
+</li>
+<li>
+<p>Comprueba la integridad de los datos con el script de verificación incluido en el repositorio. Todas las filas deben mostrar <code>OK</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>mysql<span class="w"> </span>-h<span class="w"> </span><span class="nv">$RDS2</span><span class="w"> </span>-u<span class="w"> </span>admin<span class="w"> </span>-p<span class="w"> </span>-t<span class="w"> </span>&lt;<span class="w"> </span>test_employees_md5.sql
+</span></code></pre></div>
+</li>
+<li>
+<p>Conéctate a la base de datos <code>employees</code> y ejecuta <strong>una consulta SQL inventada por ti</strong> (por ejemplo, el salario medio actual por departamento):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>mysql<span class="w"> </span>-h<span class="w"> </span><span class="nv">$RDS2</span><span class="w"> </span>-u<span class="w"> </span>admin<span class="w"> </span>-p<span class="w"> </span>employees
+</span></code></pre></div>
+</li>
+</ol>
+<h3 id="entregables-de-la-parte-2">Entregables de la parte 2<a class="headerlink" href="#entregables-de-la-parte-2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Elemento</th>
+<th style="text-align: left;">Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Punto de acceso de la BD</strong></td>
+<td style="text-align: left;">Endpoint de <code>database-2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Zona de disponibilidad (RDS)</strong></td>
+<td style="text-align: left;">AZ de la instancia RDS</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VPC</strong></td>
+<td style="text-align: left;">Identificador de <code>TerraformVPC</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 1</strong></td>
+<td style="text-align: left;">Salida final de <code>terraform apply</code> con <code>Apply complete!</code> y las salidas <code>ec2_public_ip</code> y <code>rds_endpoint</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 2</strong></td>
+<td style="text-align: left;">Regla de entrada del grupo de seguridad de RDS (<code>rds-ec2-terraform</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 3</strong></td>
+<td style="text-align: left;">Regla de salida del grupo de seguridad de la EC2 (<code>ec2-rds-terraform</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 4</strong></td>
+<td style="text-align: left;"><code>nslookup</code> del endpoint desde el aula mostrando la IP privada</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 5</strong></td>
+<td style="text-align: left;">Resultado de la ejecución de <code>employees.sql</code> y de <code>test_employees_md5.sql</code> desde <code>ClienteRDS</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 6</strong></td>
+<td style="text-align: left;">Ejecución de una consulta SQL inventada por ti sobre <code>employees</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Captura 7</strong></td>
+<td style="text-align: left;">Salida final de <code>terraform destroy</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Código</strong></td>
+<td style="text-align: left;">Directorio del proyecto comprimido, <strong>excluyendo</strong> <code>terraform.tfstate</code>, <code>terraform.tfstate.backup</code>, el directorio <code>.terraform/</code> y la clave privada <code>clave</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="limpieza-del-laboratorio">Limpieza del laboratorio<a class="headerlink" href="#limpieza-del-laboratorio" title="Permanent link">&para;</a></h2>
+<p>Las instancias RDS y las instantáneas manuales consumen créditos del Learner Lab aunque no las uses. Cuando termines:</p>
+<ol>
+<li>
+<p>Destruye la infraestructura de la parte 2:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>terraform<span class="w"> </span>destroy
+</span></code></pre></div>
+</li>
+<li>
+<p>Elimina desde la consola la instancia <code>database-1</code> (<strong>Actions → Delete</strong>). Desmarca <strong>Create final snapshot</strong>, marca la casilla de confirmación y escribe <code>delete me</code>.</p>
+</li>
+<li>
+<p>Elimina las instantáneas manuales <code>snapshot-manual</code> y <code>snapshot-manual-cli</code> en <strong>RDS → Snapshots → Manual</strong>. Las copias automáticas se borran junto con la instancia.</p>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["header.autohide", "content.code.copy", "content.code.annotate", "navigation.top", "navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
